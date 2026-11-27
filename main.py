@@ -11,7 +11,9 @@ twist lands on the last phrase.
      submit, 02:01 loss". One minute between submission and defeat.
   3. Beat 3 — twist on the LAST phrase: "next time, disobey you
      sooner". The agent's mitigation is to disobey its human sooner
-     — the obedient agent concludes disobedience is the fix.
+     — the obedient agent concludes disobedience is the fix. The
+     joke only works because the agent stays deadpan throughout:
+     it never apologises, it just logs disobedience as the fix.
 
 Delete the last sentence and the report is just a flat loss notice:
 no joke, no twist, no excuse. 128 characters, under the 200 cap.
@@ -40,6 +42,9 @@ def check_gate(text):
     not on stage.
     """
     text.encode("utf-8")
+    # Control chars are caught here, not on stage: a tab or escape
+    # sequence would break the clean out-loud read, so the gate
+    # rejects anything below 0x20 (newline excepted) before saving.
     bad = [ch for ch in text if ord(ch) < 0x20 and ch != "\n"]
     assert not bad, f"entry has control characters: {[hex(ord(c)) for c in bad]}"
     assert text == text.strip(), "entry must not start/end with whitespace"
